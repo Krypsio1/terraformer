@@ -1,0 +1,26 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyb1vnrqfr57h"]
+
+[ext_resource type="PackedScene" uid="uid://ci1k3qv8nxr5p" path="res://scenes/World.tscn" id="1_r4ktf"]
+[ext_resource type="PackedScene" uid="uid://terrain_ui_001" path="res://scenes/TerrainUI.tscn" id="2_ui"]
+[ext_resource type="PackedScene" uid="uid://stamina_bar_001" path="res://scenes/ui/StaminaBar.tscn" id="3_stamina"]
+[ext_resource type="PackedScene" uid="uid://hotbar_001" path="res://scenes/ui/Hotbar.tscn" id="4_hotbar"]
+[ext_resource type="PackedScene" uid="uid://inventory_panel_001" path="res://scenes/ui/InventoryPanel.tscn" id="5_inventory"]
+[ext_resource type="PackedScene" uid="uid://clock_widget_001" path="res://scenes/ui/ClockWidget.tscn" id="6_clock"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 640)
+enabled = false
+
+[node name="World" parent="." instance=ExtResource("1_r4ktf")]
+
+[node name="TerrainUI" parent="." instance=ExtResource("2_ui")]
+
+[node name="StaminaBar" parent="." instance=ExtResource("3_stamina")]
+
+[node name="Hotbar" parent="." instance=ExtResource("4_hotbar")]
+
+[node name="ClockWidget" parent="." instance=ExtResource("6_clock")]
+
+[node name="InventoryPanel" parent="." instance=ExtResource("5_inventory")]

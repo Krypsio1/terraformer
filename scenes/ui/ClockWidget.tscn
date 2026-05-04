@@ -1,0 +1,129 @@
+[gd_scene load_steps=3 format=3 uid="uid://clock_widget_001"]
+
+[ext_resource type="Script" path="res://scripts/ui/clock_widget.gd" id="1_clock"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clock_bg"]
+bg_color = Color(0.05, 0.045, 0.04, 0.78)
+border_color = Color(0.35, 0.3, 0.24, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 10
+content_margin_top = 8
+content_margin_right = 10
+content_margin_bottom = 8
+
+[node name="ClockLayer" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_clock")
+
+[node name="ClockWidget" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackgroundPanel" type="Panel" parent="ClockWidget"]
+custom_minimum_size = Vector2(112, 72)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 88.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_clock_bg")
+
+[node name="DayLabel" type="Label" parent="ClockWidget/BackgroundPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 24.0
+grow_horizontal = 2
+mouse_filter = 2
+text = "Jour 1"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="ClockWidget/BackgroundPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 26.0
+offset_right = -8.0
+offset_bottom = 52.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "06:00"
+horizontal_alignment = 1
+
+[node name="PhaseLabel" type="Label" parent="ClockWidget/BackgroundPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 52.0
+offset_right = -8.0
+offset_bottom = 68.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 11
+text = "Matin"
+horizontal_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = -28.0
+offset_right = 92.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 34
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DayNotification" type="Label" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 20.0
+offset_right = 80.0
+offset_bottom = 50.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "Jour 2"
+horizontal_alignment = 1

@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3 uid="uid://hotbar_001"]
+
+[ext_resource type="Script" path="res://scripts/ui/hotbar.gd" id="1_hotbar"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_water_bg"]
+bg_color = Color(0.15, 0.15, 0.15, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_water_fill"]
+bg_color = Color(0.3, 0.6, 0.9, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_durability_bg"]
+bg_color = Color(0.15, 0.15, 0.15, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_durability_fill"]
+bg_color = Color(0.4, 0.85, 0.4, 1)
+
+[node name="Hotbar" type="CanvasLayer"]
+script = ExtResource("1_hotbar")
+
+[node name="Container" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ToolSlot" type="Panel" parent="Container"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -80.0
+offset_right = 48.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ToolIcon" type="TextureRect" parent="Container/ToolSlot"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bars" type="VBoxContainer" parent="Container/ToolSlot"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 1
+
+[node name="WaterBar" type="ProgressBar" parent="Container/ToolSlot/Bars"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_water_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_water_fill")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+
+[node name="DurabilityBar" type="ProgressBar" parent="Container/ToolSlot/Bars"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_durability_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_durability_fill")
+value = 100.0
+show_percentage = false
+
+[node name="ToolLabel" type="Label" parent="Container/ToolSlot"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 24.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "---"
+horizontal_alignment = 1
